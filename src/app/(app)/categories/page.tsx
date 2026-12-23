@@ -25,7 +25,7 @@ export default async function CategoriesPage() {
                   <ActionForm action={saveCategory} className="space-y-4">
                     <input type="hidden" name="id" value={category.id} />
                     <Field label="Category name"><input className="field" name="name" defaultValue={category.name} required /></Field>
-                    <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" name="active" defaultChecked={category.active} /> Active category</label>
+                    <label className="control-option"><input type="checkbox" name="active" defaultChecked={category.active} /> Active category</label>
                     <button className="btn btn-primary"><Save size={14} /> Save</button>
                   </ActionForm>
                 </div></details>
@@ -38,7 +38,7 @@ export default async function CategoriesPage() {
           <h2 className="text-sm font-bold">Add category</h2><p className="mb-5 mt-1 text-[10px] text-[#8a968f]">Categories cannot be removed while in use.</p>
           <ActionForm action={saveCategory} className="space-y-4">
             <Field label="Category name"><input className="field" name="name" placeholder="e.g. Snacks" required /></Field>
-            <label className="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" name="active" defaultChecked /> Active category</label>
+            <label className="control-option"><input type="checkbox" name="active" defaultChecked /> Active category</label>
             <button className="btn btn-primary w-full"><Save size={14} /> Create category</button>
           </ActionForm>
         </aside>

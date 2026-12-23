@@ -15,7 +15,7 @@ export function UserForm({ user }: { user?: User }) {
       <Field label="Email address"><input className="field" name="email" type="email" defaultValue={user?.email} required /></Field>
       <Field label="Role"><select className="field" name="role" defaultValue={user?.role ?? "CASHIER"}><option value="CASHIER">Cashier</option><option value="ADMIN">Administrator</option></select></Field>
       <Field label={user ? "New password (optional)" : "Password"}><input className="field" name="password" type="password" minLength={12} required={!user} placeholder={user ? "Leave blank to keep current" : "Minimum 12 characters"} /></Field>
-      <label className="flex items-center gap-2 text-xs font-semibold"><input type="hidden" name="active" value="false" /><input type="checkbox" name="active" value="true" defaultChecked={user?.active ?? true} /> Account active</label>
+      <label className="control-option"><input type="hidden" name="active" value="false" /><input type="checkbox" name="active" value="true" defaultChecked={user?.active ?? true} /> Account active</label>
       <button className="btn btn-primary w-full"><Save size={14} /> Save user</button>
     </ActionForm>
   );

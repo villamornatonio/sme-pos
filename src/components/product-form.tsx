@@ -32,9 +32,9 @@ export function ProductForm({ categories, product }: { categories: Category[]; p
         <Field label="Low-stock threshold"><input className="field" name="minimumStock" type="number" min="0" step="1" defaultValue={product?.minimumStock ?? 5} required /></Field>
       </div>
       <Field label="Description"><textarea className="field min-h-20 resize-y" name="description" defaultValue={product?.description ?? ""} /></Field>
-      <div className="flex flex-wrap gap-x-5 gap-y-3 text-xs font-semibold">
-        <label className="flex items-center gap-2"><input type="checkbox" name="taxable" defaultChecked={product?.taxable ?? true} /> GST applicable</label>
-        <label className="flex items-center gap-2"><input type="checkbox" name="active" defaultChecked={product?.active ?? true} /> Active product</label>
+      <div className="flex flex-wrap gap-x-5 gap-y-1">
+        <label className="control-option"><input type="checkbox" name="taxable" defaultChecked={product?.taxable ?? true} /> GST applicable</label>
+        <label className="control-option"><input type="checkbox" name="active" defaultChecked={product?.active ?? true} /> Active product</label>
       </div>
       <button className="btn btn-primary"><Save size={14} /> Save product</button>
     </ActionForm>

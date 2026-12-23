@@ -52,7 +52,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   return (
     <div className="mx-auto max-w-[1500px]">
       <PageHeader title="Reports" description="Sales, tax, payment and product performance using completed transactions." actions={<Link href={`/api/reports/sales.csv?${range}`} className="btn btn-secondary"><ArrowDownToLine size={14} /> Export CSV</Link>} />
-      <form className="mb-4 flex flex-wrap items-end gap-2">
+      <form className="mb-4 flex flex-wrap items-end gap-3">
         <label><span className="field-label">From</span><input className="field" type="date" name="from" defaultValue={format(from, "yyyy-MM-dd")} /></label>
         <label><span className="field-label">To</span><input className="field" type="date" name="to" defaultValue={format(to, "yyyy-MM-dd")} /></label>
         <PendingButton pendingLabel="Updating...">Update report</PendingButton>

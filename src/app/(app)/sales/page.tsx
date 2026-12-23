@@ -43,7 +43,7 @@ export default async function SalesPage({ searchParams }: { searchParams: Promis
   return (
     <div className="mx-auto max-w-[1500px]">
       <PageHeader title="Sales history" description="Search, review and reprint immutable transaction records." />
-      <form className="app-card mb-4 grid gap-2 p-4 sm:grid-cols-2 lg:grid-cols-6">
+      <form className="app-card mb-4 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6">
         <span className="field-with-icon sm:col-span-2"><Search size={15} className="field-icon" aria-hidden="true" /><input className="field" name="q" defaultValue={params.q} placeholder="Transaction number" /></span>
         <input className="field" type="date" name="from" defaultValue={params.from} aria-label="From date" />
         <input className="field" type="date" name="to" defaultValue={params.to} aria-label="To date" />

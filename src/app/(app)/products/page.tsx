@@ -43,7 +43,7 @@ export default async function ProductsPage({
       <PageHeader title="Products" description="Manage your catalogue, prices, stock thresholds and availability." />
       <div className="grid min-w-0 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_370px]">
         <section className="min-w-0">
-          <form className="mb-4 grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_180px_140px_auto]">
+          <form className="mb-4 grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_180px_140px_auto]">
             <span className="field-with-icon"><Search size={15} className="field-icon" aria-hidden="true" /><input className="field" name="q" defaultValue={params.q} placeholder="Search name, SKU or barcode" /></span>
             <select className="field" name="category" defaultValue={params.category}><option value="">All categories</option>{categories.map((category) => <option value={category.id} key={category.id}>{category.name}</option>)}</select>
             <select className="field" name="stock" defaultValue={params.stock}><option value="">Any stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select>

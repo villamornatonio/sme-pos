@@ -37,7 +37,7 @@ export function ActionForm({
           <span className="flex-1">{state.success ? state.message ?? "Saved." : state.error}</span>
         </div>
       )}
-      <fieldset disabled={pending} className="contents">
+      <fieldset disabled={pending} className="action-form-fields">
         {children}
       </fieldset>
     </form>
