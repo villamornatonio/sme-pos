@@ -1,0 +1,37 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    command: sh -c "npx prisma migrate deploy && npm run dev"
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://storepos:storepos@db:5432/storepos?schema=public
+      DIRECT_URL: postgresql://storepos:storepos@db:5432/storepos?schema=public
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: storepos
+      POSTGRES_USER: storepos
+      POSTGRES_PASSWORD: storepos
+    volumes:
+      - storepos-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U storepos -d storepos"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  storepos-data:

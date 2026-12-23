@@ -1,0 +1,13 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+coverage
+cache
+*.log
+*.tsbuildinfo
+.DS_Store
+prisma/*.db
+
+6ac34e0b19f5e3ff16f05a4f_admin-dashboard-ui-modia-09 (1).webp
